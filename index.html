@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TÀI LIỆU CỨU GỐC THẦN TỐC VÀO 10 — MỤC TIÊU 7.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F3D; --navy-light:#15335A;
+    --cream:#FFFBF2; --paper:#FFFFFF;
+    --orange:#FF6A39; --orange-light:#FFE4D9; --orange-deep:#D9501F;
+    --mint:#1FAA72; --mint-light:#DCF5E9; --mint-deep:#117A50;
+    --red:#E8463A; --red-light:#FCE1DE; --red-deep:#B82E24;
+    --gold:#FFC857; --gold-light:#FFF3D6; --gold-deep:#C98A00;
+    --ink:#172033; --ink-soft:#5B6478; --line:#EAE3D3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:'Be Vietnam Pro',sans-serif; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  html{scroll-behavior:smooth;}
+  .page{max-width:880px;margin:0 auto;padding:0 16px 60px;}
+  h1,h2,h3,.display{font-family:'Baloo 2',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:radial-gradient(circle at 18% -10%, var(--navy-light), var(--navy) 60%);
+    color:#fff; margin:0 -16px 18px; padding:34px 24px 28px;
+    border-radius:0 0 28px 28px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px;
+    border:18px solid rgba(255,255,255,0.06); border-radius:50%;
+  }
+  .ring-badge{
+    display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.25); padding:6px 14px; border-radius:999px;
+    font-size:13px; font-weight:600; letter-spacing:.5px; margin-bottom:14px;
+  }
+  .ring-badge svg{width:16px;height:16px;}
+  .hero h1{
+    font-size:26px; line-height:1.25; margin:0 0 6px; font-weight:800;
+  }
+  .hero h1 span{color:var(--gold);}
+  .hero p.target{
+    font-size:15px; color:#CFE0D8; margin:0 0 18px; font-weight:500;
+  }
+  .hero-stats{display:flex; gap:10px; flex-wrap:wrap;}
+  .stat-pill{
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18);
+    border-radius:14px; padding:10px 14px; flex:1; min-width:120px;
+  }
+  .stat-pill .num{font-family:'Baloo 2'; font-size:20px; font-weight:800; color:var(--gold);}
+  .stat-pill .lbl{font-size:11.5px; color:#C9D5E5; font-weight:600;}
+
+  /* ===== QUICK NAV ===== */
+  .quicknav{
+    position:sticky; top:0; z-index:10; background:var(--cream);
+    padding:10px 0 12px; margin-bottom:8px; display:flex; gap:7px;
+    overflow-x:auto; border-bottom:1px solid var(--line);
+  }
+  .quicknav a{
+    flex:none; text-decoration:none; font-size:12.5px; font-weight:700;
+    color:#fff; padding:8px 12px; border-radius:10px; white-space:nowrap;
+    font-family:'Be Vietnam Pro';
+  }
+  .nav-mint{background:var(--mint);} .nav-orange{background:var(--orange);}
+  .nav-gold{background:var(--gold-deep);} .nav-red{background:var(--red);}
+  .nav-navy{background:var(--navy);}
+
+  /* ===== INTRO STRATEGY NOTE ===== */
+  .intro-note{
+    background:var(--paper); border:1.5px dashed var(--orange);
+    border-radius:16px; padding:16px 18px; margin:14px 0 26px; font-size:14px;
+  }
+  .intro-note b{color:var(--orange-deep);}
+  .timeline{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px;}
+  .timeline div{
+    background:var(--orange-light); border-radius:10px; padding:8px 6px; text-align:center; font-size:11.5px; font-weight:600; color:var(--orange-deep);
+  }
+  .timeline div b{display:block; font-family:'Baloo 2'; font-size:13px; color:var(--ink); margin-bottom:2px;}
+
+  /* ===== PART SECTIONS ===== */
+  .part{scroll-margin-top:60px; margin-bottom:34px;}
+  .part-header{
+    display:flex; align-items:center; gap:14px; border-radius:16px;
+    padding:16px 18px; color:#fff; margin-bottom:14px;
+  }
+  .part-header .pn{
+    font-family:'Baloo 2'; font-size:30px; font-weight:800; opacity:0.55;
+    min-width:42px;
+  }
+  .part-header h2{font-size:18px; margin:0 0 4px; font-weight:800;}
+  .part-header .score{font-size:12.5px; font-weight:600; opacity:0.9;}
+  .ph-mint{background:linear-gradient(135deg,var(--mint),var(--mint-deep));}
+  .ph-orange{background:linear-gradient(135deg,var(--orange),var(--orange-deep));}
+  .ph-gold{background:linear-gradient(135deg,#FFD166,var(--gold-deep)); color:var(--ink);}
+  .ph-gold .pn{opacity:0.45;}
+  .ph-red{background:linear-gradient(135deg,var(--red),var(--red-deep));}
+  .ph-navy{background:linear-gradient(135deg,var(--navy-light),var(--navy));}
+
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; margin-bottom:14px;
+  }
+  .card h3{font-size:15px; margin:0 0 10px; font-weight:700; color:var(--ink);}
+  .card h3 .tag{
+    display:inline-block; font-family:'Be Vietnam Pro'; font-size:10.5px; font-weight:700;
+    background:var(--ink); color:#fff; padding:2px 8px; border-radius:6px; margin-right:8px;
+    vertical-align:middle;
+  }
+
+  /* chant box */
+  .chant{
+    background:var(--orange-light); border-left:4px solid var(--orange);
+    border-radius:10px; padding:12px 14px; margin:10px 0; font-size:14.5px;
+  }
+  .chant .lbl{font-size:11px; font-weight:800; color:var(--orange-deep); letter-spacing:.5px; display:block; margin-bottom:4px;}
+  .chant b{font-family:'Baloo 2'; font-size:16px; color:var(--ink);}
+
+  /* tables */
+  .twrap{overflow-x:auto; border-radius:12px; border:1px solid var(--line);}
+  table{width:100%; border-collapse:collapse; font-size:13.3px; min-width:420px;}
+  thead th{
+    background:var(--navy); color:#fff; text-align:left; padding:9px 10px;
+    font-weight:700; font-size:12.5px;
+  }
+  tbody td{padding:9px 10px; border-top:1px solid var(--line);}
+  tbody tr:nth-child(even){background:#FBF7EC;}
+  td.mono, th.mono{font-family:'JetBrains Mono'; font-weight:600;}
+  .ok{color:var(--mint-deep); font-weight:700;}
+  .bad{color:var(--red-deep); font-weight:700;}
+
+  /* formula chip */
+  .formula{
+    display:inline-block; font-family:'JetBrains Mono'; font-weight:700; font-size:13px;
+    background:var(--navy); color:#fff; padding:5px 10px; border-radius:8px; margin:3px 4px 3px 0;
+  }
+  .arrow{color:var(--orange-deep); font-weight:800;}
+
+  /* trap pairs */
+  .trap-pair{
+    display:grid; grid-template-columns:1fr; gap:6px; margin:10px 0;
+    background:#FBF7EC; border-radius:10px; padding:10px 12px;
+  }
+  .trap-line{font-size:13.5px; display:flex; gap:6px; align-items:flex-start;}
+  .trap-line .mark{font-weight:800; min-width:42px;}
+  .trap-line.sai .mark{color:var(--red-deep);}
+  .trap-line.dung .mark{color:var(--mint-deep);}
+  .trap-line .txt del{color:var(--red-deep);}
+  .trap-line .txt b{color:var(--mint-deep);}
+
+  /* strategy steps */
+  .step{display:flex; gap:12px; margin-bottom:14px;}
+  .step .sn{
+    flex:none; width:30px; height:30px; border-radius:50%; background:var(--navy); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:'Baloo 2'; font-weight:800; font-size:14px;
+  }
+  .step .st h4{margin:0 0 3px; font-size:14.5px; font-weight:700;}
+  .step .st p{margin:0; font-size:13.5px; color:var(--ink-soft);}
+
+  .note{font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-top:6px;}
+
+  footer.outro{
+    background:var(--navy); color:#fff; border-radius:16px; padding:20px 22px;
+    text-align:center; margin-top:10px;
+  }
+  footer.outro b{color:var(--gold); font-family:'Baloo 2'; font-size:16px; display:block; margin-bottom:6px;}
+  footer.outro p{font-size:13px; color:#CFE0D8; margin:0;}
+
+  @media (max-width:480px){
+    .hero h1{font-size:22px;}
+    .timeline{grid-template-columns:repeat(2,1fr);}
+    .part-header .pn{font-size:24px; min-width:32px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="ring-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg>
+      CỨU HỘ TỐC ĐỘ — CÒN 24–48 GIỜ
+    </div>
+    <h1>TÀI LIỆU CỨU GỐC THẦN TỐC VÀO 10<br><span>MỤC TIÊU 7.0 – 7.5 ĐIỂM</span></h1>
+    <p class="target">Sai tối đa 10/40 câu vẫn đạt mục tiêu. Vốn từ đã ổn — giờ chỉ cần vá đúng 5 lỗ hổng ngữ pháp hay rỉ điểm nhất. Học đúng cái này, khoanh chắc tay hơn ngay tối nay.</p>
+    <div class="hero-stats">
+      <div class="stat-pill"><div class="num">7.0</div><div class="lbl">ĐIỂM ĐANG NHẮM TỚI</div></div>
+      <div class="stat-pill"><div class="num">5</div><div class="lbl">PHẦN CỨU GỐC TRỌNG TÂM</div></div>
+      <div class="stat-pill"><div class="num">≤10</div><div class="lbl">SỐ CÂU ĐƯỢC PHÉP SAI</div></div>
+    </div>
+  </header>
+
+  <!-- QUICK NAV -->
+  <nav class="quicknav">
+    <a href="#part1" class="nav-mint">1. Phát âm</a>
+    <a href="#part2" class="nav-orange">2. Ngữ pháp lõi</a>
+    <a href="#part3" class="nav-gold">3. Điền từ &amp; từ loại</a>
+    <a href="#part4" class="nav-red">4. Bẫy sửa lỗi</a>
+    <a href="#part5" class="nav-navy">5. Đọc hiểu</a>
+  </nav>
+
+  <!-- INTRO -->
+  <div class="intro-note">
+    <b>Chiến thuật chung:</b> Mỗi phần dưới đây ăn chắc một mảng điểm cố định trong đề. Cộng đủ 5 phần là chạm 7.0 — dư ra còn để né bẫy. Đọc lần lượt, phần nào có "thần chú" thì đọc to lên 3 lần trước khi sang phần kế.
+    <div class="timeline">
+      <div><b>Hôm nay sáng</b>Phần 1 + 2</div>
+      <div><b>Hôm nay tối</b>Phần 3 + 4</div>
+      <div><b>Mai (nếu còn)</b>Phần 5 + ôn lại chant</div>
+      <div><b>Trước giờ thi</b>Đọc lại 5 thần chú, không học gì mới</div>
+    </div>
+  </div>
+
+  <!-- ================= PART 1 ================= -->
+  <section id="part1" class="part">
+    <div class="part-header ph-mint">
+      <div class="pn">01</div>
+      <div><h2>MẸO PHÁT ÂM &amp; TRỌNG ÂM</h2><div class="score">Ăn chắc 1.0 điểm</div></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">1.1</span>Đuôi -S / -ES đọc thế nào?</h3>
+      <div class="chant">
+        <span class="lbl">THẦN CHÚ</span>
+        <b>"PHẢI – THÔI – KÍNH – PHƯƠNG – THẢO"</b> → P, T, K, F(PH), TH đứng cuối thì đọc <span class="formula">/s/</span>, hết bàn cãi!
+      </div>
+      <div class="twrap"><table>
+        <thead><tr><th>Âm cuối từ gốc</th><th>Đọc là</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td>p, t, k, f/ph, th <i>(vô thanh)</i></td><td class="mono">/s/</td><td>stops, works, laughs, myths</td></tr>
+          <tr><td>s, ss, sh, ch, x, z, ge/dge <i>(âm rít)</i></td><td class="mono">/ɪz/</td><td>washes, watches, boxes</td></tr>
+          <tr><td>Còn lại <i>(nguyên âm + phụ âm hữu thanh)</i></td><td class="mono">/z/</td><td>plays, runs, loves</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">1.2</span>Đuôi -ED đọc thế nào?</h3>
+      <div class="chant">
+        <span class="lbl">THẦN CHÚ /ID/</span>
+        <b>"T với Đ — thêm liền chữ Đ(ƯỜNG)"</b> → động từ tận cùng bằng âm /t/ hoặc /d/ thì -ed đọc <span class="formula">/ɪd/</span>.
+      </div>
+      <div class="chant">
+        <span class="lbl">THẦN CHÚ /T/ — "MÂM CỖ GỌI MÓN"</span>
+        <b>"PIN – CÁ – PHỞ, SÚP – SỮA CHUA – XÔI"</b> đại diện cho P–K–F–S–SH–CH–X (toàn âm vô thanh, trừ T) → -ed đọc <span class="formula">/t/</span>.
+      </div>
+      <div class="twrap"><table>
+        <thead><tr><th>Âm cuối động từ</th><th>Đọc là</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td>/t/, /d/</td><td class="mono">/ɪd/</td><td>wanted, needed, decided</td></tr>
+          <tr><td>p, k, f, s, sh, ch, x <i>(vô thanh)</i></td><td class="mono">/t/</td><td>stopped, watched, laughed</td></tr>
+          <tr><td>Còn lại <i>(hữu thanh + nguyên âm)</i></td><td class="mono">/d/</td><td>played, called, opened</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">1.3</span>Mẹo trọng âm 2 âm tiết</h3>
+      <div class="twrap"><table>
+        <thead><tr><th>Loại từ</th><th>Quy tắc</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td>Động từ (V)</td><td>Nhấn âm <b>2</b></td><td>be<u>GIN</u>, re<u>LAX</u>, en<u>JOY</u></td></tr>
+          <tr><td>Danh từ / Tính từ (N, Adj)</td><td>Nhấn âm <b>1</b></td><td><u>HAP</u>py, <u>TA</u>ble, <u>FA</u>mous</td></tr>
+          <tr><td>Ngoại lệ ĐT hay gặp</td><td>Nhấn âm 1</td><td><u>HAP</u>pen, <u>VI</u>sit, <u>AN</u>swer, <u>O</u>pen</td></tr>
+          <tr><td>Ngoại lệ DT/TT hay gặp</td><td>Nhấn âm 2</td><td>ho<u>TEL</u>, ma<u>CHINE</u>, ad<u>VICE</u></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Mẹo gặp từ lạ, không nhớ luật: Động từ → "hành động dồn về sau" (nhấn 2). Danh/Tính từ → "tên gọi rơi ngay đầu" (nhấn 1).</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">1.4</span>Đuôi tự động "kéo" trọng âm</h3>
+      <div class="twrap"><table>
+        <thead><tr><th>Nhóm đuôi</th><th>Vị trí nhấn</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">-tion, -sion, -ic, -ial, -ity, -ian, -ical</td><td>Nhấn ngay <b>trước</b> đuôi này</td><td>infor<u>MA</u>tion, eco<u>NO</u>mic, so<u>CI</u>ety</td></tr>
+          <tr><td class="mono">-able, -ful, -less, -ment, -ish, -er/-or, -ing</td><td>Giữ nguyên trọng âm từ gốc</td><td><u>COM</u>fort → <u>COM</u>fortable</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ================= PART 2 ================= -->
+  <section id="part2" class="part">
+    <div class="part-header ph-orange">
+      <div class="pn">02</div>
+      <div><h2>5 CẤU TRÚC "CHẮC CHẮN CÓ TRONG ĐỀ"</h2><div class="score">Ăn chắc 2.0 điểm</div></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">2.1</span>Quá khứ đơn vs Hiện tại hoàn thành</h3>
+      <div class="chant"><span class="lbl">NHÌN DẤU HIỆU LÀ KHOANH NGAY</span>
+        <b>Thấy "ago/yesterday/last" → quá khứ. Thấy "since/for/already/yet" → hoàn thành.</b>
+      </div>
+      <div class="twrap"><table>
+        <thead><tr><th></th><th>Dấu hiệu nhận biết</th><th>Công thức</th></tr></thead>
+        <tbody>
+          <tr><td><b>Quá khứ đơn</b></td><td>yesterday, last week/night/year, ... ago, in 2010, when I was young</td><td class="mono">S + V2/-ed</td></tr>
+          <tr><td><b>HT hoàn thành</b></td><td>since, for, already, yet, just, ever, never, recently, so far</td><td class="mono">S + have/has + V3/-ed</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">2.2</span>Câu điều kiện loại 1 &amp; loại 2</h3>
+      <div class="twrap"><table>
+        <thead><tr><th>Loại</th><th>Vế IF</th><th></th><th>Vế chính</th></tr></thead>
+        <tbody>
+          <tr><td>Loại 1 <i>(có thể xảy ra)</i></td><td class="mono">If + S + V(hiện tại đơn)</td><td class="arrow">→</td><td class="mono">S + will + V(nguyên thể)</td></tr>
+          <tr><td>Loại 2 <i>(giả định, trái thực tế hiện tại)</i></td><td class="mono">If + S + V2/-ed (to be → were)</td><td class="arrow">→</td><td class="mono">S + would + V(nguyên thể)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="chant"><span class="lbl">CÔNG THỨC KIỂU TOÁN HỌC</span><b>If = Hiện tại → Will</b> &nbsp;|&nbsp; <b>If = Quá khứ → Would</b></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">2.3</span>Câu bị động (Passive Voice)</h3>
+      <p style="font-size:13.5px;margin:0 0 8px;"><b>Nhận biết đề bị động:</b> chủ ngữ là <i>vật</i> bị tác động, cuối câu thường có "by + người/vật thực hiện", hoặc đề chừa trống ngay sau "to be".</p>
+      <span class="formula">S + be (am/is/are/was/were) + V3/-ed (+ by O)</span>
+      <p class="note">Thì của "be" phải khớp với thì của câu chủ động gốc — đây là chỗ hay bị bẫy nhất.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">2.4</span>Mệnh đề quan hệ</h3>
+      <div class="chant"><span class="lbl">THẦN CHÚ</span><b>Nhìn từ đứng ngay trước chỗ trống là biết chọn gì!</b></div>
+      <div class="twrap"><table>
+        <thead><tr><th>Từ đứng trước là...</th><th>Chọn</th></tr></thead>
+        <tbody>
+          <tr><td>Người</td><td class="mono">WHO</td></tr>
+          <tr><td>Vật / sự việc</td><td class="mono">WHICH</td></tr>
+          <tr><td>Thời gian</td><td class="mono">WHEN</td></tr>
+          <tr><td>Nơi chốn</td><td class="mono">WHERE</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Bonus nếu còn sức học thêm: từ chỉ sở hữu (của ai/của cái gì) → WHOSE.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">2.5</span>Động từ khuyết thiếu: should/shouldn't vs must/mustn't</h3>
+      <div class="twrap"><table>
+        <thead><tr><th>Từ</th><th>Ý nghĩa</th><th>Dấu hiệu trong câu</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">should</td><td>Lời khuyên <i>(nên làm)</i></td><td>"it's a good idea to..."</td></tr>
+          <tr><td class="mono">shouldn't</td><td>Lời khuyên <i>(không nên)</i></td><td>"it's not a good idea..."</td></tr>
+          <tr><td class="mono">must</td><td>Bắt buộc <i>(phải làm)</i></td><td>"it's necessary to..."</td></tr>
+          <tr><td class="mono">mustn't</td><td>Cấm <i>(không được làm)</i></td><td>"it's forbidden / not allowed..."</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Bẫy hay gặp: "không cần làm" KHÔNG dùng mustn't, phải dùng don't have to / needn't — ý nghĩa khác hẳn "bị cấm".</p>
+    </div>
+  </section>
+
+  <!-- ================= PART 3 ================= -->
+  <section id="part3" class="part">
+    <div class="part-header ph-gold">
+      <div class="pn">03</div>
+      <div><h2>THẦN CHÚ ĐỌC ĐIỀN TỪ &amp; TỪ LOẠI</h2><div class="score">Ăn chắc 1.5 điểm</div></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">3.1</span>Vị trí từ loại siêu kinh điển</h3>
+      <span class="formula">Adj + N</span> <span class="note" style="display:inline">(tính từ luôn đứng ngay trước danh từ)</span><br><br>
+      <span class="formula">V + Adv</span> <span class="note" style="display:inline">(trạng từ thường đứng sau động từ thường, hoặc đầu/cuối câu)</span>
+      <div class="twrap" style="margin-top:10px;"><table>
+        <thead><tr><th>Từ loại</th><th>Đuôi hay gặp</th></tr></thead>
+        <tbody>
+          <tr><td>Danh từ (N)</td><td class="mono">-tion, -sion, -ment, -ness, -ity, -ance/-ence, -er/-or</td></tr>
+          <tr><td>Tính từ (Adj)</td><td class="mono">-ful, -less, -ous, -ive, -able/-ible, -al, -ic, -y</td></tr>
+          <tr><td>Trạng từ (Adv)</td><td class="mono">-ly <i>(hầu hết)</i></td></tr>
+          <tr><td>Động từ (V)</td><td class="mono">-ize/-ise, -en, -ify, -ate</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">3.2</span>Giới từ chỉ thời gian: IN – ON – AT</h3>
+      <div class="twrap"><table>
+        <thead><tr><th>Giới từ</th><th>Dùng cho</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">IN</td><td>năm / tháng / mùa / thế kỷ / cả thế giới</td><td>in 2024, in June, in summer</td></tr>
+          <tr><td class="mono">ON</td><td>thứ / ngày cụ thể</td><td>on Monday, on 20th June</td></tr>
+          <tr><td class="mono">AT</td><td>giờ / thời điểm cụ thể / địa điểm nhỏ</td><td>at 7 o'clock, at night, at home</td></tr>
+        </tbody>
+      </table></div>
+      <div class="chant"><span class="lbl">THẦN CHÚ</span><b>IN to → ON vừa → AT điểm</b> (IN cho khoảng lớn, ON cho ngày/thứ, AT cho mốc nhỏ xíu)</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">3.3</span>Động từ + V-ing hay + to-V?</h3>
+      <div class="chant"><span class="lbl">CHANT V-ING</span><b>ENJOY – SUGGEST – AVOID – FINISH – MIND</b> → cứ thêm <span class="formula">V-ing</span> cho rồi, khỏi đôi co!</div>
+      <div class="chant"><span class="lbl">CHANT TO-V</span><b>WANT – DECIDE – PROMISE – HOPE – PLAN</b> → <span class="formula">TO-V</span> chuẩn không cần chỉnh!</div>
+      <div class="twrap"><table>
+        <thead><tr><th>Nhóm</th><th>Động từ tiêu biểu</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">+ V-ing</td><td>enjoy, suggest, avoid, finish, mind, practice, consider, keep, postpone</td></tr>
+          <tr><td class="mono">+ to-V</td><td>want, decide, promise, hope, plan, agree, refuse, offer, expect</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ================= PART 4 ================= -->
+  <section id="part4" class="part">
+    <div class="part-header ph-red">
+      <div class="pn">04</div>
+      <div><h2>4 CẠM BẪY SỬA LỖI SAI KINH ĐIỂN</h2><div class="score">Ăn chắc 1.0 điểm</div></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">4.1</span>Bẫy thừa liên từ</h3>
+      <div class="chant"><span class="lbl">THẦN CHÚ</span><b>Đã có Because thì bỏ So. Đã có Although thì bỏ But.</b> Tiếng Anh không cho 2 liên từ cùng mang một nghĩa đứng chung 1 câu.</div>
+      <div class="trap-pair">
+        <div class="trap-line sai"><span class="mark">SAI</span><span class="txt"><del>Because it rained, so we stayed home.</del></span></div>
+        <div class="trap-line dung"><span class="mark">ĐÚNG</span><span class="txt"><b>Because</b> it rained, we stayed home. <i>(hoặc: It rained, <b>so</b> we stayed home.)</i></span></div>
+      </div>
+      <div class="trap-pair">
+        <div class="trap-line sai"><span class="mark">SAI</span><span class="txt"><del>Although he is rich, but he is not happy.</del></span></div>
+        <div class="trap-line dung"><span class="mark">ĐÚNG</span><span class="txt"><b>Although</b> he is rich, he is not happy. <i>(hoặc: He is rich, <b>but</b> he is not happy.)</i></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">4.2</span>Bẫy chia động từ theo chủ ngữ số ít</h3>
+      <p style="font-size:13.5px;margin:0 0 8px;">Thấy <b>tên riêng</b> (Mary, Tom, my mother) hoặc danh từ <b>không có "s"</b> làm chủ ngữ → check ngay động từ ở thì hiện tại đơn đã thêm s/es chưa.</p>
+      <div class="twrap"><table>
+        <thead><tr><th>Động từ tận cùng</th><th>Cách thêm</th><th>Ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td>o, s, x, z, ch, sh</td><td class="mono">+ es</td><td>go → goes, watch → watches</td></tr>
+          <tr><td>phụ âm + y</td><td class="mono">y → ies</td><td>study → studies</td></tr>
+          <tr><td>Còn lại</td><td class="mono">+ s</td><td>play → plays</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag">4.3</span>Bẫy câu hỏi đuôi (Tag questions) — các ca đặc biệt</h3>
+      <div class="twrap"><table>
+        <thead><tr><th>Mệnh đề chính</th><th>Đuôi đúng</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">I am ...</td><td class="mono">aren't I?</td></tr>
+          <tr><td class="mono">Let's ...</td><td class="mono">shall we?</td></tr>
+          <tr><td>Câu mệnh lệnh <i>(Open the door,...)</i></td><td class="mono">will you?</td></tr>
+          <tr><td class="mono">There is/are ...</td><td class="mono">isn't/aren't there?</td></tr>
+          <tr><td>Câu có từ phủ định ẩn <i>(never, hardly, no, nobody...)</i></td><td>Đuôi <b>khẳng định</b></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ================= PART 5 ================= -->
+  <section id="part5" class="part">
+    <div class="part-header ph-navy">
+      <div class="pn">05</div>
+      <div><h2>CHIẾN THUẬT ĐỌC HIỂU KHÔNG CẦN DỊCH HẾT</h2><div class="score">Ăn chắc 1.5 điểm</div></div>
+    </div>
+
+    <div class="card">
+      <div class="step">
+        <div class="sn">1</div>
+        <div class="st"><h4>Câu hỏi có chữ "NOT" hoặc "EXCEPT" in đậm</h4>
+        <p>Đọc 4 đáp án trước. Dò bài, tìm ra 3 ý <b>đúng theo bài</b> → gạch bỏ 3 đáp án đó. Đáp án còn lại không xuất hiện (hoặc trái bài) chính là câu trả lời.</p></div>
+      </div>
+      <div class="step">
+        <div class="sn">2</div>
+        <div class="st"><h4>Skimming &amp; Scanning ngược từ câu hỏi</h4>
+        <p>Đọc câu hỏi trước, gạch chân từ khóa (tên riêng, số liệu, từ đặc biệt). Quét ngược lên bài tìm đúng từ khóa đó (hoặc từ đồng nghĩa) → chỉ cần đọc kỹ câu chứa nó, không cần dịch cả đoạn.</p></div>
+      </div>
+      <div class="step">
+        <div class="sn">3</div>
+        <div class="st"><h4>Câu hỏi thay thế đại từ (They/It/Them...)</h4>
+        <p>Luôn đọc <b>câu ngay trước</b> từ "They/It/Them/This/These" trong bài, tìm danh từ khớp về số ít/số nhiều và nghĩa — đáp án gần như luôn nằm ở câu liền kề phía trước, không phải tìm xa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="outro">
+    <b>5 phần — 7.0+ điểm — nằm gọn trong tầm tay.</b>
+    <p>Đọc lại các ô "thần chú" một lượt nữa trước khi đi ngủ. Đừng học thêm cái mới vào sáng thi — ôn đúng cái đã thuộc là cách giữ điểm chắc nhất. Chúc bạn ấy thi tốt!</p>
+  </footer>
+
+</div>
+</body>
+</html>
